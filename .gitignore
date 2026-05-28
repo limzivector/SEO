@@ -1,0 +1,16 @@
+# Ignore service account credentials
+service-account.json
+
+# Environment variables
+.env
+.env.local
+
+# Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+env/

@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Marketing Suite - Dashboard</title>
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-base: #06070b;
+            --bg-surface: rgba(15, 18, 30, 0.45);
+            --bg-card: rgba(22, 26, 44, 0.55);
+            --border-glow: rgba(99, 102, 241, 0.15);
+            --border-heavy: rgba(99, 102, 241, 0.25);
+            
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --accent-purple: #a855f7;
+            --accent-teal: #10b981;
+            --accent-cyan: #06b6d4;
+            --accent-red: #f43f5e;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --glass-blur: blur(16px);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.04) 0%, transparent 40%);
+        }
+
+        /* --- LAYOUT & WRAPPERS --- */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+            gap: 24px;
+        }
+
+        /* --- PREMIUM HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-glow);
+            padding: 16px 32px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(to right, var(--text-primary), #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .connection-status-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .status-pill i {
+            font-size: 0.65rem;
+        }
+
+        .status-pill.connected {
+            border-color: rgba(16, 185, 129, 0.2);
+            background: rgba(16, 185, 129, 0.05);
+            color: #34d399;
+        }
+
+        .status-pill.disconnected {
+            border-color: rgba(244, 63, 94, 0.2);
+            background: rgba(244, 63, 94, 0.05);
+            color: #fb7185;
+        }
+
+        .btn-settings {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-settings:hover {
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        /* --- DASHBOARD GRID --- */
+        .dashboard-body {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+        }
+
+        /* --- SIDEBAR NAV & CONFIG --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-card {
+            background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-glow);
+            padding: 24px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .sidebar-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* --- BUSINESS SELECTOR --- */
+        .business-selector-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .business-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .business-btn i {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .business-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            color: var(--text-primary);
+        }
+
+        .business-btn.active {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--btn-color);
+            color: #ffffff;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .business-btn.active i {
+            color: var(--btn-color);
+            transform: scale(1.15);
+            text-shadow: 0 0 10px var(--btn-color);
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+        }
+
+        .nav-item i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--text-primary);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.1));
+            border-color: var(--border-heavy);
+            box-shadow: inset 0 0 12px rgba(99, 102, 241, 0.15);
+        }
+
+        /* --- SELECTOR DROPDOWNS --- */
+        .config-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .config-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .custom-select {
+            background: rgba(22, 26, 44, 0.8);
+            border: 1px solid var(--border-glow);
+            color: var(--text-primary);
+            padding: 10px 14px;
+            border-radius: 10px;
+            outline: none;
+            font-size: 0.85rem;
+            width: 100%;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .custom-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+        }
+
+        /* --- MAIN PANELS CONTENT --- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* --- KPI SUMMARY GRID --- */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: default;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-heavy);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.08);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .kpi-title {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .kpi-icon {
+            font-size: 1.1rem;
+            color: var(--primary);
+            opacity: 0.8;
+        }
+
+        .kpi-value {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--text-primary);
+        }
+
+        .kpi-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kpi-meta.positive {
+            color: var(--accent-teal);
+        }
+
+        .kpi-meta.negative {
+            color: var(--accent-red);
+        }
+
+        /* Accent glow tags on cards */
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            opacity: 0.6;
+        }
+
+        .kpi-card.ads::before { background: linear-gradient(to right, transparent, var(--accent-purple), transparent); }
+        .kpi-card.analytics::before { background: linear-gradient(to right, transparent, var(--accent-teal), transparent); }
+        .kpi-card.search::before { background: linear-gradient(to right, transparent, var(--accent-cyan), transparent); }
+
+        /* --- DASHBOARD TAB PANEL SYSTEMS --- */
+        .tab-panel {
+            display: none;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tab-panel.active {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- INTERACTIVE STAT CARDS / CHARTS --- */
+        .card-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .card-row.equal {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .card-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-card {
+            background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+            width: 100%;
+        }
+
+        /* --- PREMIUM TABLE SYSTEM --- */
+        .table-container {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        td {
+            padding: 14px 16px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .badge.paused {
+            background: rgba(244, 63, 94, 0.1);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+        }
+
+        /* --- LOADER OVERLAYS --- */
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(6, 7, 11, 0.75);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 10;
+            transition: var(--transition-smooth);
+        }
+
+        .spinner {
+            border: 3px solid rgba(99, 102, 241, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- MODAL DIALOGS --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 7, 11, 0.85);
+            backdrop-filter: var(--glass-blur);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-heavy);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(24px) scale(0.95); }
+            to { transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .btn-close-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-close-modal:hover {
+            color: var(--text-primary);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glow);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 12px;
+            outline: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* --- PREMIUM DEMO BANNER --- */
+        .demo-banner {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(168, 85, 247, 0.12));
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 14px;
+            padding: 12px 24px;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+        }
+        .demo-banner-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.4;
+            text-align: center;
+        }
+        .demo-banner-content strong {
+            color: #38bdf8;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .sparkle-icon {
+            color: #fbbf24;
+            animation: pulse 1.5s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* --- ERROR STATE CARDS --- */
+        .error-alert-box {
+            background: rgba(244, 63, 94, 0.05);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            color: var(--text-secondary);
+        }
+
+        .error-alert-box i {
+            color: var(--accent-red);
+            font-size: 1.5rem;
+        }
+
+        .error-alert-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .error-alert-desc {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <!-- --- DEMO MODE BANNER --- -->
+    <div id="demo-banner" class="demo-banner">
+        <div class="demo-banner-content">
+            <span class="sparkle-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <strong>DEMO MODE ACTIVE:</strong> Showing premium marketing sample data. Complete configurations in Settings or share your properties to sync real-time metrics!
+        </div>
+    </div>
+    
+    <!-- --- APP HEADER --- -->
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-solid fa-chart-line-up"></i></div>
+            <div class="logo-text">Antigravity Marketing Suite</div>
+        </div>
+        
+        <div class="connection-status-group">
+            <div class="status-pill disconnected" id="status-pill-ads">
+                <i class="fa-solid fa-circle"></i> Google Ads
+            </div>
+            <div class="status-pill disconnected" id="status-pill-ga4">
+                <i class="fa-solid fa-circle"></i> Analytics
+            </div>
+            <div class="status-pill disconnected" id="status-pill-gsc">
+                <i class="fa-solid fa-circle"></i> Search Console
+            </div>
+            
+            <button class="btn-settings" id="btn-open-settings" title="Settings">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- MAIN APP CONTENT --- -->
+    <div class="dashboard-body">
+        
+        <!-- --- SIDEBAR NAVIGATION --- -->
+        <div class="sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-title">Business Profile</div>
+                <div class="business-selector-group">
+                    <button class="business-btn active" data-business="stucco" style="--btn-color: #f39c12;">
+                        <i class="fa-solid fa-house-chimney-crack"></i>
+                        <span>Stucco Champions</span>
+                    </button>
+                    <button class="business-btn" data-business="vector" style="--btn-color: #00cec9;">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <span>Vector Installations</span>
+                    </button>
+                    <button class="business-btn" data-business="moving" style="--btn-color: #a29bfe;">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <span>Business Moving Group</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <div class="sidebar-title">Navigation</div>
+                <ul class="nav-list">
+                    <li class="nav-item active" data-tab="overview">
+                        <i class="fa-solid fa-cubes"></i> Overview
+                    </li>
+                    <li class="nav-item" data-tab="ads">
+                        <i class="fa-solid fa-rectangle-ad"></i> Google Ads
+                    </li>
+                    <li class="nav-item" data-tab="ga4">
+                        <i class="fa-solid fa-chart-pie"></i> Google Analytics
+                    </li>
+                    <li class="nav-item" data-tab="gsc">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search Console
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-card" id="ads-account-sidebar" style="display: none;">
+                <div class="sidebar-title">Ads Account Selector</div>
+                <div class="config-group">
+                    <label class="config-label" for="ads-account-select">Select Ads Customer Account</label>
+                    <select id="ads-account-select" class="custom-select">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- MAIN CHARTS & REPORTS AREA --- -->
+        <div class="main-content">
+            
+            <!-- --- TOP KPI SUMMARY GRID --- -->
+            <div class="kpi-grid">
+                <div class="kpi-card ads">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Ad Spend</span>
+                        <i class="fa-solid fa-dollar-sign kpi-icon"></i>
+                    </div>
+                    <span class="kpi-value" id="kpi-ads-spend">$0.00</span>
+                    <div class="kpi-meta">Google Ads Spend (30d)</div>
+                </div>
+                <div class="kpi-card ads">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Ad Conversions</span>
+                        <i class="fa-solid fa-circle-check kpi-icon"></i>
+                    </div>
+                    <span class="kpi-value" id="kpi-ads-conv">0</span>
+                    <div class="kpi-meta">Paid Conversions (30d)</div>
+                </div>
+                <div class="kpi-card analytics">
+                    <div class="kpi-header">
+                        <span class="kpi-title">GA4 Active Users</span>
+                        <i class="fa-solid fa-users kpi-icon"></i>
+                    </div>
+                    <span class="kpi-value" id="kpi-ga4-users">0</span>
+                    <div class="kpi-meta">Active Visitors (30d)</div>
+                </div>
+                <div class="kpi-card search">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Search Clicks</span>
+                        <i class="fa-solid fa-arrow-pointer kpi-icon"></i>
+                    </div>
+                    <span class="kpi-value" id="kpi-gsc-clicks">0</span>
+                    <div class="kpi-meta">Organic Google Clicks (30d)</div>
+                </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- --- OVERVIEW TAB PANEL --- -->
+            <div class="tab-panel active" id="panel-overview">
+                <div class="card-row full">
+                    <div class="dashboard-card" style="position: relative;">
+                        <div class="loading-overlay" id="loading-overview"><div class="spinner"></div></div>
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-chart-mixed"></i> Traffic Comparison: Paid Clicks vs Organic Clicks</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-overview"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-row equal">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-chart-line"></i> Marketing Efficiency</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Metric Channel</th>
+                                        <th>Volume</th>
+                                        <th>Interaction Rate</th>
+                                        <th>Goal Accomplishment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Paid Traffic (Google Ads)</strong></td>
+                                        <td id="table-overview-ads-vol">0 clicks</td>
+                                        <td id="table-overview-ads-ctr">0% CTR</td>
+                                        <td id="table-overview-ads-conv">0 conversions</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Organic Search (Google GSC)</strong></td>
+                                        <td id="table-overview-gsc-vol">0 clicks</td>
+                                        <td id="table-overview-gsc-ctr">0% CTR</td>
+                                        <td id="table-overview-gsc-pos">0.0 Avg. Position</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="dashboard-card" id="card-settings-quick">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-circle-question"></i> Dynamic Connection Settings</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                                To enable all aspects of Google Analytics 4 reporting, please click the gear button at the top right to configure your <strong>GA4 Property ID</strong>.
+                            </p>
+                            <div class="config-group">
+                                <label class="config-label">Current GA4 Property ID</label>
+                                <span style="font-size: 0.9rem; font-weight: 600; color: var(--primary);" id="quick-ga4-id-display">Not Configured</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- --- GOOGLE ADS TAB PANEL --- -->
+            <div class="tab-panel" id="panel-ads">
+                <div id="error-box-ads" class="error-alert-box" style="display: none;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <div class="error-alert-title">Google Ads API Connection Failed</div>
+                        <div class="error-alert-desc" id="error-desc-ads">
+                            Please check that your google-ads API environment variables are correct in your local .env file.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-row" id="row-ads-data">
+                    <div class="dashboard-card" style="position: relative;">
+                        <div class="loading-overlay" id="loading-ads"><div class="spinner"></div></div>
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-money-bill-trend-up"></i> Ad Spend & Click Trends (Last 30 Days)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-ads"></canvas>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-rectangle-ad"></i> Campaign Performance</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Campaign</th>
+                                        <th>Clicks</th>
+                                        <th>Cost</th>
+                                        <th>Convs</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-ads-campaigns-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- --- GOOGLE ANALYTICS TAB PANEL --- -->
+            <div class="tab-panel" id="panel-ga4">
+                <div id="error-box-ga4" class="error-alert-box" style="display: none;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <div class="error-alert-title">GA4 Configuration Required</div>
+                        <div class="error-alert-desc" id="error-desc-ga4">
+                            Please click the Settings button in the top right to configure your 9-digit Google Analytics 4 Property ID.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-row" id="row-ga4-data">
+                    <div class="dashboard-card" style="position: relative;">
+                        <div class="loading-overlay" id="loading-ga4"><div class="spinner"></div></div>
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-chart-area"></i> Visitors & Sessions Trend (GA4)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-ga4"></canvas>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-file-lines"></i> Top Pages</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Page Path</th>
+                                        <th>Page Views</th>
+                                        <th>Users</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-ga4-pages-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- --- SEARCH CONSOLE TAB PANEL --- -->
+            <div class="tab-panel" id="panel-gsc">
+                <div id="error-box-gsc" class="error-alert-box" style="display: none;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <div class="error-alert-title">Search Console API Connection Failed</div>
+                        <div class="error-alert-desc" id="error-desc-gsc">
+                            Please ensure your service account email is added as a user inside your Google Search Console settings.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-row" id="row-gsc-data">
+                    <div class="dashboard-card" style="position: relative;">
+                        <div class="loading-overlay" id="loading-gsc"><div class="spinner"></div></div>
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-magnifying-glass-chart"></i> Organic Impressions & Clicks (GSC)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-gsc"></canvas>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-key"></i> Top Keywords</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Query</th>
+                                        <th>Clicks</th>
+                                        <th>Impressions</th>
+                                        <th>Position</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-gsc-queries-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- --- SETTINGS MODAL --- -->
+<div class="modal-overlay" id="modal-settings">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fa-solid fa-sliders"></i> Connection Settings</h3>
+            <button class="btn-close-modal" id="btn-close-settings"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="input-group">
+            <label class="config-label" for="setting-ga4-id">Google Analytics 4 Property ID</label>
+            <input type="text" id="setting-ga4-id" class="input-field" placeholder="e.g. 283748293">
+            <p style="font-size: 0.75rem; color: var(--text-muted);">
+                Found at the top of your Property Settings column inside your Google Analytics Admin panel.
+            </p>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px;">
+            <button class="btn-primary" id="btn-save-settings">Save & Refresh</button>
+        </div>
+    </div>
+</div>
+
+<!-- --- SCRIPTS AND LOGIC --- -->
+<script>
+    // --- STATE MANAGEMENT ---
+    const BUSINESS_PROFILES = {
+        stucco: {
+            name: "Stucco Champions",
+            ga4Id: "424504211",
+            gscUrl: "https://stuccochampions.com/",
+            brandColor: "#f39c12",
+            brandColorRgb: "243, 156, 18",
+            icon: "fa-house-chimney-crack"
+        },
+        vector: {
+            name: "Vector Installations",
+            ga4Id: "354127339",
+            gscUrl: "https://vectorinstallations.com/",
+            brandColor: "#00cec9",
+            brandColorRgb: "0, 206, 201",
+            icon: "fa-network-wired"
+        },
+        moving: {
+            name: "Business Moving Group",
+            ga4Id: "496703739",
+            gscUrl: "https://businessmoving.com/",
+            brandColor: "#a29bfe",
+            brandColorRgb: "162, 155, 254",
+            icon: "fa-truck-ramp-box"
+        }
+    };
+
+    const state = {
+        activeTab: 'overview',
+        activeBusiness: 'stucco',
+        ga4PropertyId: '424504211',
+        activeAdsAccount: '',
+        authStatus: {
+            gsc_ga4_auth: false,
+            ads_auth: false
+        },
+        data: {
+            overview: null,
+            ads: null,
+            ga4: null,
+            gsc: null
+        },
+        charts: {}
+    };
+
+    // --- DOM REFERENCES ---
+    const navItems = document.querySelectorAll('.nav-item');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const modalSettings = document.getElementById('modal-settings');
+    const btnOpenSettings = document.getElementById('btn-open-settings');
+    const btnCloseSettings = document.getElementById('btn-close-settings');
+    const btnSaveSettings = document.getElementById('btn-save-settings');
+    const inputGa4Id = document.getElementById('setting-ga4-id');
+    const adsAccountSidebar = document.getElementById('ads-account-sidebar');
+    const adsAccountSelect = document.getElementById('ads-account-select');
+    const businessBtns = document.querySelectorAll('.business-btn');
+
+    // --- BUSINESS CONTROLLER ---
+    businessBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const biz = btn.getAttribute('data-business');
+            state.activeBusiness = biz;
+            state.ga4PropertyId = BUSINESS_PROFILES[biz].ga4Id;
+            
+            businessBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            updateBrandAccent();
+            
+            // Full refresh across all tabs
+            refreshAllData();
+        });
+    });
+
+    function updateBrandAccent() {
+        const profile = BUSINESS_PROFILES[state.activeBusiness];
+        document.documentElement.style.setProperty('--primary', profile.brandColor);
+        document.documentElement.style.setProperty('--primary-glow', `rgba(${profile.brandColorRgb}, 0.25)`);
+        document.documentElement.style.setProperty('--border-glow', `rgba(${profile.brandColorRgb}, 0.15)`);
+        document.documentElement.style.setProperty('--border-heavy', `rgba(${profile.brandColorRgb}, 0.25)`);
+        
+        // Update brand icon in header
+        const logoIcon = document.querySelector('.logo-icon i');
+        if (logoIcon) {
+            logoIcon.className = `fa-solid ${profile.icon}`;
+            logoIcon.style.color = profile.brandColor;
+            logoIcon.style.textShadow = `0 0 15px ${profile.brandColor}`;
+        }
+        
+        // Update logo text to match business name
+        const logoText = document.querySelector('.logo-text');
+        if (logoText) {
+            logoText.innerHTML = `${profile.name} <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal; margin-left:10px;">Portal</span>`;
+        }
+        
+        // Also sync quick settings display
+        document.getElementById('quick-ga4-id-display').textContent = profile.ga4Id;
+    }
+
+    // --- TAB CONTROLLER ---
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const targetTab = item.getAttribute('data-tab');
+            state.activeTab = targetTab;
+            
+            navItems.forEach(n => n.classList.remove('active'));
+            item.classList.add('active');
+            
+            tabPanels.forEach(p => p.classList.remove('active'));
+            document.getElementById(`panel-${targetTab}`).classList.add('active');
+            
+            refreshTab(targetTab);
+        });
+    });
+
+    // --- MODAL CONTROLLER ---
+    btnOpenSettings.addEventListener('click', () => {
+        inputGa4Id.value = state.ga4PropertyId;
+        modalSettings.style.display = 'flex';
+    });
+    
+    btnCloseSettings.addEventListener('click', () => {
+        modalSettings.style.display = 'none';
+    });
+
+    btnSaveSettings.addEventListener('click', () => {
+        const val = inputGa4Id.value.trim();
+        state.ga4PropertyId = val;
+        localStorage.setItem('ga4_property_id', val);
+        document.getElementById('quick-ga4-id-display').textContent = val || 'Not Configured';
+        modalSettings.style.display = 'none';
+        
+        // Full refresh
+        refreshAllData();
+    });
+
+    // --- DATA LOADING & API FETCHING ---
+    async function fetchAuthStatus() {
+        try {
+            const res = await fetch('/api/status');
+            const data = await res.json();
+            state.authStatus = data;
+            
+            updateStatusPill('status-pill-gsc', data.gsc_ga4_auth);
+            updateStatusPill('status-pill-ga4', data.gsc_ga4_auth);
+            updateStatusPill('status-pill-ads', data.ads_auth);
+            
+            if (data.ads_auth) {
+                adsAccountSidebar.style.display = 'flex';
+            }
+        } catch (e) {
+            console.error("Failed to fetch API auth status", e);
+        }
+    }
+
+    function updateStatusPill(id, isConnected) {
+        const pill = document.getElementById(id);
+        if (isConnected) {
+            pill.classList.remove('disconnected');
+            pill.classList.add('connected');
+        } else {
+            pill.classList.remove('connected');
+            pill.classList.add('disconnected');
+        }
+    }
+
+    async function loadGoogleAds(customerId = '') {
+        const loading = document.getElementById('loading-ads');
+        const errorBox = document.getElementById('error-box-ads');
+        const dataRow = document.getElementById('row-ads-data');
+        
+        loading.style.display = 'flex';
+        errorBox.style.display = 'none';
+        
+        try {
+            let url = `/api/ads?business=${state.activeBusiness}`;
+            if (customerId) url += `&customer_id=${customerId}`;
+            
+            const res = await fetch(url);
+            const data = await res.json();
+            
+            if (data.status === 'error') {
+                errorBox.style.display = 'flex';
+                document.getElementById('error-desc-ads').textContent = data.message;
+                dataRow.style.opacity = '0.3';
+                return null;
+            }
+            
+            dataRow.style.opacity = '1';
+            state.data.ads = data;
+            
+            // Populate select box if empty
+            if (adsAccountSelect.children.length === 0 && data.all_accounts) {
+                data.all_accounts.forEach(acc => {
+                    const opt = document.createElement('option');
+                    opt.value = acc;
+                    opt.textContent = `Account: ${acc}`;
+                    if (acc === data.active_account) opt.selected = true;
+                    adsAccountSelect.appendChild(opt);
+                });
+                state.activeAdsAccount = data.active_account;
+            }
+            
+            // Fill KPIs
+            document.getElementById('kpi-ads-spend').textContent = `$${data.totals.cost.toLocaleString()}`;
+            document.getElementById('kpi-ads-conv').textContent = data.totals.conversions.toLocaleString();
+            
+            // Populate campaigns table
+            const tbody = document.getElementById('table-ads-campaigns-body');
+            tbody.innerHTML = '';
+            
+            if (data.campaigns.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No active campaigns found in the last 30 days.</td></tr>';
+            } else {
+                data.campaigns.forEach(c => {
+                    const row = document.createElement('tr');
+                    const statusClass = c.status === 'ENABLED' ? 'active' : 'paused';
+                    row.innerHTML = `
+                        <td><strong>${c.name}</strong><br><span class="badge ${statusClass}">${c.status}</span></td>
+                        <td>${c.clicks.toLocaleString()}<br><span style="font-size:0.75rem; color:var(--text-muted);">${c.ctr}% CTR</span></td>
+                        <td>$${c.cost.toLocaleString()}</td>
+                        <td>${c.conversions}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Render Ads Chart
+            renderAdsChart(data.daily);
+            return data;
+            
+        } catch (e) {
+            errorBox.style.display = 'flex';
+            document.getElementById('error-desc-ads').textContent = e.message;
+            dataRow.style.opacity = '0.3';
+            return null;
+        } finally {
+            loading.style.display = 'none';
+        }
+    }
+
+    async function loadGA4() {
+        const loading = document.getElementById('loading-ga4');
+        const errorBox = document.getElementById('error-box-ga4');
+        const dataRow = document.getElementById('row-ga4-data');
+        
+        loading.style.display = 'flex';
+        errorBox.style.display = 'none';
+        
+        if (!state.ga4PropertyId) {
+            errorBox.style.display = 'flex';
+            dataRow.style.opacity = '0.3';
+            loading.style.display = 'none';
+            return null;
+        }
+        
+        try {
+            const res = await fetch(`/api/ga4?property_id=${state.ga4PropertyId}`);
+            const data = await res.json();
+            
+            if (data.status === 'error') {
+                errorBox.style.display = 'flex';
+                document.getElementById('error-desc-ga4').textContent = data.message;
+                dataRow.style.opacity = '0.3';
+                return null;
+            }
+            
+            dataRow.style.opacity = '1';
+            state.data.ga4 = data;
+            
+            // Fill KPIs
+            document.getElementById('kpi-ga4-users').textContent = data.totals.users.toLocaleString();
+            
+            // Populate top pages table
+            const tbody = document.getElementById('table-ga4-pages-body');
+            tbody.innerHTML = '';
+            
+            if (data.top_pages.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">No pageview metrics found.</td></tr>';
+            } else {
+                data.top_pages.forEach(p => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td style="word-break:break-all;"><code>${p.path}</code></td>
+                        <td>${p.views.toLocaleString()}</td>
+                        <td>${p.users.toLocaleString()}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+            
+            renderGA4Chart(data.daily);
+            return data;
+            
+        } catch (e) {
+            errorBox.style.display = 'flex';
+            document.getElementById('error-desc-ga4').textContent = e.message;
+            dataRow.style.opacity = '0.3';
+            return null;
+        } finally {
+            loading.style.display = 'none';
+        }
+    }
+
+    async function loadGSC() {
+        const loading = document.getElementById('loading-gsc');
+        const errorBox = document.getElementById('error-box-gsc');
+        const dataRow = document.getElementById('row-gsc-data');
+        
+        loading.style.display = 'flex';
+        errorBox.style.display = 'none';
+        
+        try {
+            const activeProfile = BUSINESS_PROFILES[state.activeBusiness];
+            const siteUrl = activeProfile.gscUrl;
+            const res = await fetch(`/api/gsc?site_url=${encodeURIComponent(siteUrl)}`);
+            const data = await res.json();
+            
+            if (data.status === 'error') {
+                errorBox.style.display = 'flex';
+                document.getElementById('error-desc-gsc').textContent = data.message;
+                dataRow.style.opacity = '0.3';
+                return null;
+            }
+            
+            dataRow.style.opacity = '1';
+            state.data.gsc = data;
+            
+            // Fill KPIs
+            document.getElementById('kpi-gsc-clicks').textContent = data.totals.clicks.toLocaleString();
+            
+            // Populate top queries table
+            const tbody = document.getElementById('table-gsc-queries-body');
+            tbody.innerHTML = '';
+            
+            if (data.top_queries.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No keywords found. Make sure properties are verified.</td></tr>';
+            } else {
+                data.top_queries.forEach(q => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><strong>${q.query}</strong></td>
+                        <td>${q.clicks.toLocaleString()}</td>
+                        <td>${q.impressions.toLocaleString()}</td>
+                        <td>Position: ${q.position.toFixed(1)}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+            
+            renderGSCChart(data.daily);
+            return data;
+            
+        } catch (e) {
+            errorBox.style.display = 'flex';
+            document.getElementById('error-desc-gsc').textContent = e.message;
+            dataRow.style.opacity = '0.3';
+            return null;
+        } finally {
+            loading.style.display = 'none';
+        }
+    }
+
+    // --- CHART RENDER FUNCTIONS ---
+    function renderOverviewChart() {
+        const ctx = document.getElementById('chart-overview').getContext('2d');
+        const loading = document.getElementById('loading-overview');
+        
+        if (state.charts.overview) state.charts.overview.destroy();
+        
+        // We compile both daily datasets
+        const adsDaily = state.data.ads ? state.data.ads.daily : [];
+        const gscDaily = state.data.gsc ? state.data.gsc.daily : [];
+        
+        if (adsDaily.length === 0 && gscDaily.length === 0) {
+            loading.style.display = 'none';
+            return;
+        }
+        
+        // Find all unique dates
+        const allDates = Array.from(new Set([
+            ...adsDaily.map(d => d.date),
+            ...gscDaily.map(d => d.date)
+        ])).sort();
+        
+        const adsClicks = allDates.map(date => {
+            const match = adsDaily.find(d => d.date === date);
+            return match ? match.clicks : 0;
+        });
+        
+        const gscClicks = allDates.map(date => {
+            const match = gscDaily.find(d => d.date === date);
+            return match ? match.clicks : 0;
+        });
+        
+        const formattedLabels = allDates.map(d => {
+            const dateObj = new Date(d);
+            return dateObj.toLocaleDateString(undefined, {month: 'short', day: 'numeric', timeZone: 'UTC'});
+        });
+        
+        state.charts.overview = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: formattedLabels,
+                datasets: [
+                    {
+                        label: 'Google Ads (Paid Clicks)',
+                        data: adsClicks,
+                        borderColor: '#a855f7',
+                        backgroundColor: 'rgba(168, 85, 247, 0.1)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'Search Console (Organic Clicks)',
+                        data: gscClicks,
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f8fafc', font: { family: 'Inter' } }
+                    }
+                },
+                scales: {
+                    x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                    y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+        
+        loading.style.display = 'none';
+        
+        // Update summary table
+        if (state.data.ads) {
+            document.getElementById('table-overview-ads-vol').textContent = `${state.data.ads.totals.clicks.toLocaleString()} clicks`;
+            document.getElementById('table-overview-ads-ctr').textContent = `${state.data.ads.totals.ctr}% Avg. CTR`;
+            document.getElementById('table-overview-ads-conv').textContent = `${state.data.ads.totals.conversions} conversions`;
+        }
+        
+        if (state.data.gsc) {
+            document.getElementById('table-overview-gsc-vol').textContent = `${state.data.gsc.totals.clicks.toLocaleString()} clicks`;
+            document.getElementById('table-overview-gsc-ctr').textContent = `${state.data.gsc.totals.ctr.toFixed(2)}% Avg. CTR`;
+            document.getElementById('table-overview-gsc-pos').textContent = `${state.data.gsc.totals.position.toFixed(1)} Avg. Position`;
+        }
+    }
+
+    function renderAdsChart(dailyData) {
+        const ctx = document.getElementById('chart-ads').getContext('2d');
+        if (state.charts.ads) state.charts.ads.destroy();
+        
+        const labels = dailyData.map(d => {
+            const dateObj = new Date(d.date);
+            return dateObj.toLocaleDateString(undefined, {month: 'short', day: 'numeric', timeZone: 'UTC'});
+        });
+        const clicks = dailyData.map(d => d.clicks);
+        const cost = dailyData.map(d => d.cost);
+        
+        state.charts.ads = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Paid Clicks',
+                        data: clicks,
+                        borderColor: '#a855f7',
+                        yAxisID: 'yClicks',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'Cost (USD)',
+                        data: cost,
+                        borderColor: '#f43f5e',
+                        backgroundColor: 'rgba(244, 63, 94, 0.05)',
+                        fill: true,
+                        yAxisID: 'yCost',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#f8fafc' } }
+                },
+                scales: {
+                    x: { grid: { color: 'rgba(255, 255, 255, 0.04)' }, ticks: { color: '#94a3b8' } },
+                    yClicks: {
+                        position: 'left',
+                        grid: { color: 'rgba(255, 255, 255, 0.04)' },
+                        ticks: { color: '#94a3b8' },
+                        title: { display: true, text: 'Clicks', color: '#94a3b8' }
+                    },
+                    yCost: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: { color: '#94a3b8', callback: (value) => `$${value}` },
+                        title: { display: true, text: 'Ad Cost (USD)', color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderGA4Chart(dailyData) {
+        const ctx = document.getElementById('chart-ga4').getContext('2d');
+        if (state.charts.ga4) state.charts.ga4.destroy();
+        
+        const labels = dailyData.map(d => {
+            const dateObj = new Date(d.date);
+            return dateObj.toLocaleDateString(undefined, {month: 'short', day: 'numeric', timeZone: 'UTC'});
+        });
+        const users = dailyData.map(d => d.users);
+        const views = dailyData.map(d => d.views);
+        
+        state.charts.ga4 = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Active Users',
+                        data: users,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'Page Views',
+                        data: views,
+                        borderColor: '#6366f1',
+                        tension: 0.35,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#f8fafc' } }
+                },
+                scales: {
+                    x: { grid: { color: 'rgba(255, 255, 255, 0.04)' }, ticks: { color: '#94a3b8' } },
+                    y: { grid: { color: 'rgba(255, 255, 255, 0.04)' }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+    }
+
+    function renderGSCChart(dailyData) {
+        const ctx = document.getElementById('chart-gsc').getContext('2d');
+        if (state.charts.gsc) state.charts.gsc.destroy();
+        
+        const labels = dailyData.map(d => {
+            const dateObj = new Date(d.date);
+            return dateObj.toLocaleDateString(undefined, {month: 'short', day: 'numeric', timeZone: 'UTC'});
+        });
+        const clicks = dailyData.map(d => d.clicks);
+        const impressions = dailyData.map(d => d.impressions);
+        
+        state.charts.gsc = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Organic Clicks',
+                        data: clicks,
+                        borderColor: '#06b6d4',
+                        yAxisID: 'yClicks',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'Organic Impressions',
+                        data: impressions,
+                        borderColor: '#8b5cf6',
+                        yAxisID: 'yImps',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#f8fafc' } }
+                },
+                scales: {
+                    x: { grid: { color: 'rgba(255, 255, 255, 0.04)' }, ticks: { color: '#94a3b8' } },
+                    yClicks: {
+                        position: 'left',
+                        grid: { color: 'rgba(255, 255, 255, 0.04)' },
+                        ticks: { color: '#94a3b8' },
+                        title: { display: true, text: 'Clicks', color: '#94a3b8' }
+                    },
+                    yImps: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: { color: '#94a3b8' },
+                        title: { display: true, text: 'Impressions', color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    }
+
+    // --- REFRESH ACTIONS ---
+    async function refreshTab(tabName) {
+        if (tabName === 'overview') {
+            document.getElementById('loading-overview').style.display = 'flex';
+            // Wait for both GSC and Ads to load
+            await Promise.all([loadGoogleAds(state.activeAdsAccount), loadGSC()]);
+            renderOverviewChart();
+        } else if (tabName === 'ads') {
+            await loadGoogleAds(state.activeAdsAccount);
+        } else if (tabName === 'ga4') {
+            await loadGA4();
+        } else if (tabName === 'gsc') {
+            await loadGSC();
+        }
+        updateDemoBannerStatus();
+    }
+
+    function updateDemoBannerStatus() {
+        const isDemo = (state.data.ads && state.data.ads.is_demo) || 
+                       (state.data.ga4 && state.data.ga4.is_demo) || 
+                       (state.data.gsc && state.data.gsc.is_demo);
+                       
+        const banner = document.getElementById('demo-banner');
+        if (isDemo) {
+            banner.style.display = 'flex';
+        } else {
+            banner.style.display = 'none';
+        }
+    }
+
+    async function refreshAllData() {
+        await fetchAuthStatus();
+        await Promise.all([
+            loadGoogleAds(state.activeAdsAccount),
+            loadGA4(),
+            loadGSC()
+        ]);
+        updateDemoBannerStatus();
+        if (state.activeTab === 'overview') {
+            renderOverviewChart();
+        }
+    }
+
+    // --- GOOGLE ADS SELECTOR CONTROLLER ---
+    adsAccountSelect.addEventListener('change', () => {
+        state.activeAdsAccount = adsAccountSelect.value;
+        loadGoogleAds(state.activeAdsAccount).then(() => {
+            if (state.activeTab === 'overview') renderOverviewChart();
+        });
+    });
+
+    // --- INITIALIZE DASHBOARD ---
+    document.addEventListener('DOMContentLoaded', () => {
+        // Set initial values
+        updateBrandAccent();
+        
+        // Fetch everything
+        refreshAllData();
+    });
+
+</script>
+</body>
+</html>

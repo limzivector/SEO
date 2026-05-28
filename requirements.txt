@@ -1,0 +1,5 @@
+flask
+python-dotenv
+google-ads
+google-analytics-data
+google-api-python-client
