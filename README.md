@@ -1,87 +1,85 @@
-# Google SEO & Ads Dashboard (limzivector/SEO)
+# Unified Control Center (limzivector/SEO)
 
-A local Flask-based analytics command center for auditing Google Search Console (GSC), Google Analytics 4 (GA4), and Google Ads performance. It connects to live Google API endpoints and falls back to a built-in mock data dashboard if credentials are not configured.
-
----
-
-## ── Prerequisites
-
-* **Python**: Version 3.10 or higher.
-* **Pip**: Python package manager.
+This repository serves as the unified deployment source for setting up the entire agentic stack on your other computer. It contains the **Google SEO & Ads Dashboard**, the **gstack specialist reviews framework**, and the **Iron Mind automated trading bot / Forge debate client**.
 
 ---
 
-## ── Quick Start Setup
+## ── 1. Google SEO & Ads Dashboard (Root)
 
-Follow these steps to set up and run the dashboard on your other computer:
+A Flask-based analytics command center for auditing Google Search Console (GSC), Google Analytics 4 (GA4), and Google Ads performance.
 
-### 1. Clone the Repository
-Clone the project repository to your projects folder:
-```bash
-git clone https://github.com/limzivector/SEO.git /Users/ismaelbecerra/Projects/SEO
-cd /Users/ismaelbecerra/Projects/SEO
-```
-
-### 2. Configure Python Virtual Environment
-Initialize and activate a virtual environment to manage dependencies cleanly:
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install Required Libraries
-Install the necessary Google Client APIs and Flask:
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Setup Authentication Credentials
-The dashboard uses two authentication strategies (OAuth 2.0 and Service Account):
-
-#### A. Google Search Console & GA4 (Service Account Key)
-1. Download your Google Cloud Service Account private key file.
-2. Rename the file to `service-account.json` and place it directly in the root of the `/Users/ismaelbecerra/Projects/SEO` directory.
-3. Ensure the service account email is granted Read-Only access in your Google Search Console properties and Google Analytics 4 properties.
-
-#### B. Google Ads (OAuth 2.0 Credentials)
-Create a `.env` file in the root directory and populate it with your Google Ads API credentials:
-```env
-GOOGLE_ADS_DEVELOPER_TOKEN="your-developer-token"
-GOOGLE_ADS_CLIENT_ID="your-oauth-client-id"
-GOOGLE_ADS_CLIENT_SECRET="your-oauth-client-secret"
-GOOGLE_ADS_REFRESH_TOKEN="your-oauth-refresh-token"
-GA4_PROPERTY_ID="your-ga4-property-id"
-```
-
----
-
-## ── Running the Application
-
-Start the local Flask server:
-```bash
-python app.py
-```
-Open your browser and navigate to `http://127.0.0.1:5000` to view the visual interactive dashboard.
-
----
-
-## ── Running Verification Tests
-
-The repository includes pre-built diagnostic scripts to verify your credentials:
-
-1. **Verify Google Search Console**:
+### Prerequisites & Installation:
+* Requires **Python 3.10+** and **Pip**.
+1. Navigate to the root directory and activate a virtual environment:
    ```bash
-   python test_gsc.py
+   cd /Users/ismaelbecerra/Projects/SEO
+   python3 -m venv venv
+   source venv/bin/activate
    ```
-2. **Verify Google Analytics 4**:
+2. Install dependencies:
    ```bash
-   python test_ga4.py
+   pip install -r requirements.txt
    ```
-3. **Verify Google Ads**:
+3. Copy your authentication files to this machine:
+   * Place your Google Cloud Service Account key file named `service-account.json` in the root folder.
+   * Add a `.env` file containing your Google Ads credentials:
+     ```env
+     GOOGLE_ADS_DEVELOPER_TOKEN="your-developer-token"
+     GOOGLE_ADS_CLIENT_ID="your-oauth-client-id"
+     GOOGLE_ADS_CLIENT_SECRET="your-oauth-client-secret"
+     GOOGLE_ADS_REFRESH_TOKEN="your-oauth-refresh-token"
+     GA4_PROPERTY_ID="your-ga4-property-id"
+     ```
+4. Run the server:
    ```bash
-   python test_ads.py
+   python app.py
    ```
-4. **Test OAuth Credentials**:
+   Open `http://127.0.0.1:5000` in your web browser.
+
+---
+
+## ── 2. gstack Skills & Web-Browser QA (`/gstack`)
+
+The gstack framework registers plan-mode reviewer roles (CEO, Design, Eng, QA, DevEx) directly inside the Claude Code terminal CLI.
+
+### Installation:
+1. Ensure **Bun** is installed:
    ```bash
-   python test_oauth_access.py
+   curl -fsSL https://bun.sh/install | bash
+   ```
+2. Navigate to the `gstack` directory and build the binaries:
+   ```bash
+   cd gstack
+   bun install
+   ./setup
+   ```
+3. Run reviews inside your `claude` workspace session:
+   * `/autoplan` to start a CEO -> Design -> Eng -> DevEx review loop on product specs.
+   * `/spec` to frame vague concepts into actionable tickets.
+
+---
+
+## ── 3. Iron Mind Trading Bot & Forge Connector (`/iron-mind`)
+
+The background Telegram daemon that manages holdings synchronization, portfolio target auditing, and the live-debate War Room.
+
+### Setup:
+1. Navigate to the directory:
+   ```bash
+   cd iron-mind
+   ```
+2. Install the required Python modules:
+   ```bash
+   pip install -r requirements-ci.txt
+   ```
+3. Setup `secrets.local.json` inside the `iron-mind/` root to point to your LAN Forge dashboard:
+   ```json
+   {
+     "forge_url": "http://192.168.86.23:8050",
+     "forge_api_key": "YOUR_FORGE_API_KEY"
+   }
+   ```
+4. Start the background loop:
+   ```bash
+   python3 -u iron_mind_telegram.py
    ```
