@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "ironmind": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:8765/mcp"
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\alexb\\AppData\\Roaming\\npm\\node_modules\\@playwright\\mcp\\cli.js",
+        "--headless",
+        "--isolated",
+        "--no-sandbox"
+      ]
+    }
+  }
+}

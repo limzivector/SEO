@@ -1,0 +1,21 @@
+Phase 2A.26 pre-flight fixes landed.
+
+This sentinel gates /alpaca_funded inside iron_mind_v6.py. Its presence on
+disk asserts that the five pre-flight fixes are shipped:
+
+  1. surgeon_mode.py — CRITICAL_MESSAGE_TAGS bypass, surge queue
+     (data/surgeon_queue.jsonl, 60s coalesce), drop ledger
+     (data/surgeon_drops.jsonl).
+  2. iron_mind_v6.py — RotatingFileHandler on iron_mind_v6.log (UTF-8,
+     50MB, 5 backups), boot-time log writer smoke test, /alpaca_funded
+     gated on this sentinel.
+  3. iron_mind_l10.py — assert_log_fresh() boot-time staleness check
+     (10-min threshold).
+  4. iron_mind_claude.py — diff-only delivery block no longer contradicts
+     the MANDATORY POST-TASK PROTOCOL (was the engineer skip-commit root
+     cause).
+  5. iron_mind_subprocess_safe.py — universal UTF-8 wrapper around
+     subprocess.run/Popen with PYTHONIOENCODING + PYTHONUTF8 env injection.
+
+If this file is deleted, /alpaca_funded is blocked again. Re-create it only
+after re-confirming all five fixes are healthy.

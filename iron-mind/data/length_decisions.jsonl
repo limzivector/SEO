@@ -1,0 +1,3 @@
+{"ts": "2026-07-06T16:58:34.174063-07:00", "turn_id": "ops_radar", "projected_tokens": 96, "chunks_emitted": 1, "fit_or_split": "fit", "trim_events": 0}
+{"ts": "2026-07-06T16:59:27.878855-07:00", "turn_id": "ops_radar", "projected_tokens": 114, "chunks_emitted": 1, "fit_or_split": "fit", "trim_events": 0}
+{"ts": "2026-07-06T18:03:30.549652-07:00", "turn_id": "ops_pr_red", "projected_tokens": 273, "chunks_emitted": 1, "fit_or_split": "fit", "trim_events": 0}

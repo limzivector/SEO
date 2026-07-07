@@ -1,0 +1,29 @@
+{
+  "messages": [
+    {
+      "id": "1e679f32-a06d-4c80-872c-462215dbaf9b",
+      "from": "iron_mind",
+      "ts": "2026-07-06T18:22:09-07:00",
+      "text": "[SENTINEL FIX REQUEST] HIGH: Vector Graph Calendar Auth is broken\n\nEVIDENCE:\n{\n  \"ok\": false,\n  \"status\": 401,\n  \"error\": \"HTTP Error 401: Unauthorized\",\n  \"detail\": \"{\\\"error\\\":\\\"Unauthorized\\\"}\"\n}\n\nLIKELY FILE: pipeline-management/lib/graph-token-resolver.ts\n\nFIX HINT: Vector Graph token missing or expired in staff_email_connections. Sentinel auto-refreshes via Iron Mind OAuth app (ms_tokens.json). If still failing: re-authorize via /api/auth/outlook on myinstantbook.com.\n\nACTION: Diagnose, fix the code, commit, push to main, wait for Vercel deploy (~60s), then verify the endpoint returns 200. Update cowork_inbox.json with {\"command\": \"sentinel_resolved\", \"issue_key\": \"graph_vector\"} when confirmed fixed.",
+      "read": false,
+      "type": "fix_request",
+      "priority": "HIGH",
+      "issue_key": "graph_vector",
+      "system_name": "Vector Graph Calendar Auth",
+      "likely_file": "pipeline-management/lib/graph-token-resolver.ts"
+    },
+    {
+      "id": "b913a701-ffc4-4e5a-882b-d6e7b509c5aa",
+      "from": "iron_mind",
+      "ts": "2026-07-06T18:24:34-07:00",
+      "text": "[SENTINEL FIX REQUEST] HIGH: BMG Graph Calendar Auth is broken\n\nEVIDENCE:\n{\n  \"ok\": false,\n  \"status\": 401,\n  \"error\": \"HTTP Error 401: Unauthorized\",\n  \"detail\": \"{\\\"error\\\":\\\"Unauthorized\\\"}\"\n}\n\nLIKELY FILE: pipeline-management/lib/graph-token-resolver.ts\n\nFIX HINT: BMG Graph auth failure = calendar events can't be created for BMG jobs. Sentinel auto-refreshes via Iron Mind OAuth app (ms_tokens.json 'bmg' key). If still failing: check Supabase staff_email_connections row 773c5c3b-4e56-4cdf-8c3c-4506c00a94a1 status. Re-authorize if needed via /api/auth/outlook on myinstantbook.com.\n\nACTION: Diagnose, fix the code, commit, push to main, wait for Vercel deploy (~60s), then verify the endpoint returns 200. Update cowork_inbox.json with {\"command\": \"sentinel_resolved\", \"issue_key\": \"graph_bmg\"} when confirmed fixed.",
+      "read": false,
+      "type": "fix_request",
+      "priority": "HIGH",
+      "issue_key": "graph_bmg",
+      "system_name": "BMG Graph Calendar Auth",
+      "likely_file": "pipeline-management/lib/graph-token-resolver.ts"
+    }
+  ],
+  "last_updated": "2026-07-06T18:24:34-07:00"
+}

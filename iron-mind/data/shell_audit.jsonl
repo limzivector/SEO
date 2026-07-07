@@ -1,0 +1,1 @@
+{"ts": "2026-07-06T22:26:36+00:00", "cmd": "echo hello", "context": null, "classification": "GREEN", "exit_code": 0, "result": {"ok": true, "exit_code": 0, "stdout": "hello\n", "stderr": "", "summary": "zsh: echo hello (exit 0)", "classification": "GREEN", "level": "strict"}}

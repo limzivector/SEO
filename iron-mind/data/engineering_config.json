@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "daily_cap": 30,
+  "hourly_cap": 8,
+  "default_timeout_sec": 900,
+  "auto_route_on_keywords": true,
+  "self_correction_enabled": true,
+  "telegram_progress_default": false,
+  "claude_model": null,
+  "extra_claude_args": [],
+  "iron_mind_cli_token": "set-by-launcher-or-leave-empty",
+  "telegram_engineering_channel": null
+}

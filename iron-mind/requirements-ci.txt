@@ -1,0 +1,13 @@
+# Minimal dependency set to run the test suite in CI (GitHub Actions).
+# The codebase is almost entirely stdlib; these are the only third-party packages any
+# COLLECTED test module transitively imports at top level. Pinned to the fleet's versions
+# (Python 3.14). fastembed/onnxruntime are intentionally EXCLUDED — the embedder live-tests
+# self-skip when fastembed is absent (E.available() is False), so CI avoids the ~1.2GB model
+# download while still running every other test.
+pytest==9.0.3
+requests==2.34.0
+numpy==2.5.0
+openpyxl==3.1.5
+pypdf==6.12.2
+mcp==1.27.2
+python-dateutil==2.9.0.post0

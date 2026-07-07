@@ -1,0 +1,46 @@
+{
+  "_schema": {
+    "version": 1,
+    "description": "Per-domain confidence calibration. Each entry: {confidence: 0.0-1.0, n: int, hits: int, last_updated: iso-ts, decay_days: 7}. Confidence below 0.6 triggers honest-language wrap by AGENTS.confidence_wrap. 7 days without an update decays toward 0.5 (neutral). Domains are free-form labels (ar, customer_intent, trade_outcome, build_eta, etc.). Calibration writes are owned by iron_mind_calibration; reads are owned by iron_mind_agents.confidence_for / .confidence_wrap.",
+    "decay_days": 7,
+    "low_threshold": 0.6,
+    "default_neutral": 0.5
+  },
+  "domains": {
+    "ar_collection": {
+      "confidence": 0.5,
+      "n": 0,
+      "hits": 0,
+      "last_updated": "2026-05-10T00:00:00-07:00",
+      "notes": "AR collection-day predictions. Source: decisions.jsonl + calibration grader."
+    },
+    "customer_intent": {
+      "confidence": 0.5,
+      "n": 0,
+      "hits": 0,
+      "last_updated": "2026-05-10T00:00:00-07:00",
+      "notes": "Will-they-buy / will-they-respond predictions on outbound."
+    },
+    "trade_outcome": {
+      "confidence": 0.5,
+      "n": 0,
+      "hits": 0,
+      "last_updated": "2026-05-10T00:00:00-07:00",
+      "notes": "Equity / options trade thesis outcomes."
+    },
+    "build_eta": {
+      "confidence": 0.5,
+      "n": 0,
+      "hits": 0,
+      "last_updated": "2026-05-10T00:00:00-07:00",
+      "notes": "Engineering build ETAs (claude_engineer dispatches)."
+    },
+    "vendor_reliability": {
+      "confidence": 0.5,
+      "n": 0,
+      "hits": 0,
+      "last_updated": "2026-05-10T00:00:00-07:00",
+      "notes": "Vendor SLA / will-they-deliver predictions."
+    }
+  }
+}

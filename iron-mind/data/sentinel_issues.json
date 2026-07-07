@@ -1,0 +1,28 @@
+{
+  "graph_vector": {
+    "first_seen": "2026-07-06T18:22:06-07:00",
+    "last_seen": "2026-07-06T18:22:06-07:00",
+    "last_paged_epoch": 1783387326.049723,
+    "consecutive_hours": 0,
+    "status": "open",
+    "evidence": {
+      "ok": false,
+      "status": 401,
+      "error": "HTTP Error 401: Unauthorized",
+      "detail": "{\"error\":\"Unauthorized\"}"
+    }
+  },
+  "graph_bmg": {
+    "first_seen": "2026-07-06T18:22:11-07:00",
+    "last_seen": "2026-07-06T18:22:11-07:00",
+    "last_paged_epoch": 1783387331.1854432,
+    "consecutive_hours": 0,
+    "status": "open",
+    "evidence": {
+      "ok": false,
+      "status": 401,
+      "error": "HTTP Error 401: Unauthorized",
+      "detail": "{\"error\":\"Unauthorized\"}"
+    }
+  }
+}

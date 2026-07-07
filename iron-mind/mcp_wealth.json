@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ironmind": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:8765/mcp"
+    },
+    "robinhood-trading": {
+      "type": "http",
+      "url": "https://agent.robinhood.com/mcp/trading"
+    }
+  }
+}

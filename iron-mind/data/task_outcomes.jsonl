@@ -1,0 +1,17 @@
+{"ts": "2026-07-06T16:30:23-07:00", "task_name": "earnings_post_signal", "task_id": "6557310e", "success": true, "silent": false, "silent_reason": "", "summary_chars": 176, "error": null}
+{"ts": "2026-07-06T18:02:48-07:00", "task_name": "earnings_pre_brief", "task_id": "837058a3", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 300, "error": null}
+{"ts": "2026-07-06T18:03:30-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": false, "silent": true, "silent_reason": "plumbing-failure", "summary_chars": 52, "error": "[ERROR] ops_pr_health_watchdog: 9 red PR(s) surfaced"}
+{"ts": "2026-07-06T18:31:36-07:00", "task_name": "self_heal_watchdog", "task_id": "cfa006c8", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T18:33:47-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T19:04:27-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T19:32:03-07:00", "task_name": "self_heal_watchdog", "task_id": "cfa006c8", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T19:34:44-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T20:05:02-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T20:32:07-07:00", "task_name": "self_heal_watchdog", "task_id": "cfa006c8", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T20:35:19-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T21:00:25-07:00", "task_name": "grade_outcome_scoring", "task_id": "f7100df8", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T21:05:37-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T21:15:09-07:00", "task_name": "attribution_daily_scoring", "task_id": "76862229", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T21:20:05-07:00", "task_name": "council_outcome_scoring", "task_id": "33d66a97", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T21:32:07-07:00", "task_name": "self_heal_watchdog", "task_id": "cfa006c8", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
+{"ts": "2026-07-06T21:35:49-07:00", "task_name": "ops_pr_health_watchdog", "task_id": "a4d74e61", "success": true, "silent": true, "silent_reason": "NO_ACTION", "summary_chars": 9, "error": null}
